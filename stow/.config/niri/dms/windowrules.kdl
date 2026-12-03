@@ -23,6 +23,11 @@ window-rule {
     open-fullscreen true
 }
 
+// @id=wr_1795319619771330241 @name=org.prismlauncher.PrismLauncher
+window-rule {
+    match app-id="^org.prismlauncher.PrismLauncher$" title="^Console window for * Prism Launcher*" is-floating=true
+}
+
 // @id=dms-window-opaque @name=DMS Window Opaque
 window-rule {
     match app-id="^(dev\\.duxlabs\\.shell|com\\.danklinux\\.dms)$"
