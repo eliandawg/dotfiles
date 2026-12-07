@@ -76,7 +76,7 @@ layout {
     // - "always", the focused column will always be centered.
     // - "on-overflow", focusing a column will center it if it doesn't fit
     //   together with the previously focused column.
-    center-focused-column "never"
+    center-focused-column "on-overflow"
     // You can customize the widths that "switch-preset-column-width" (Mod+R) toggles between.
     preset-column-widths {
         // Proportion sets the width as a fraction of the output width, taking gaps into account.
@@ -125,6 +125,7 @@ layer-rule {
     place-within-backdrop true
 }
 overview {
+    zoom 0.25
     workspace-shadow {
         off
     }
@@ -144,7 +145,9 @@ prefer-no-csd
 screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 animations {
     workspace-switch {
-        spring damping-ratio=0.80 stiffness=523 epsilon=0.0001
+        duration-ms 150
+        curve "ease-out-quad"
+        // spring damping-ratio=0.80 stiffness=523 epsilon=0.0001
     }
     window-open {
         duration-ms 150
@@ -155,10 +158,14 @@ animations {
         curve "ease-out-quad"
     }
     horizontal-view-movement {
-        spring damping-ratio=0.85 stiffness=423 epsilon=0.0001
+        duration-ms 150
+        curve "ease-out-quad"
+        // spring damping-ratio=0.85 stiffness=423 epsilon=0.0001
     }
     window-movement {
-        spring damping-ratio=0.75 stiffness=323 epsilon=0.0001
+        duration-ms 150
+        curve "ease-out-quad"
+        // spring damping-ratio=0.75 stiffness=323 epsilon=0.0001
     }
     window-resize {
         spring damping-ratio=0.85 stiffness=423 epsilon=0.0001
@@ -171,7 +178,9 @@ animations {
         curve "ease-out-quad"
     }
     overview-open-close {
-        spring damping-ratio=0.85 stiffness=800 epsilon=0.0001
+        duration-ms 150
+        curve "ease-out-quad"
+        // spring damping-ratio=1.0 stiffness=1000 epsilon=0.001
     }
 }
 // Window rules let you adjust behavior for individual windows.

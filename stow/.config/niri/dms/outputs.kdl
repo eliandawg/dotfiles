@@ -9,7 +9,7 @@ output "DP-2" {
 output "DP-1" {
     mode "1920x1080@165.003"
     scale 1
-    position x=2575 y=202
+    position x=2553 y=127
     layout {
         always-center-single-column
     }

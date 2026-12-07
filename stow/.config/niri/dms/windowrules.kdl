@@ -20,12 +20,19 @@ window-rule {
 // @id=wr_1794107580150864934 @name=Steam Games
 window-rule {
     match app-id="^steam_app_*"
+    open-floating false
     open-fullscreen true
 }
 
 // @id=wr_1795319619771330241 @name=org.prismlauncher.PrismLauncher
 window-rule {
     match app-id="^org.prismlauncher.PrismLauncher$" title="^Console window for * Prism Launcher*" is-floating=true
+}
+
+// @id=wr_1796310796783874907 @name=Steam - RuneScape 3
+window-rule {
+    match app-id="^steam_app_*" title="RuneScape"
+    open-floating false
 }
 
 // @id=dms-window-opaque @name=DMS Window Opaque
