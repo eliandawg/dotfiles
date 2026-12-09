@@ -14,7 +14,7 @@
 ;; (package! doom-snippets :ignore t)
 ;; (package! yasnippet-snippets)
 
-(unpin! (:editor evil) (:ui modeline doom dashboard) :emacs (:lang markdown python rust emacs-lisp data) :tools)
+(unpin! (:ui modeline doom dashboard) (:lang markdown python rust emacs-lisp data) :tools)
 
 ;;; Org
 (package! org-download)
