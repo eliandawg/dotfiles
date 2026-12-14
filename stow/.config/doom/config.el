@@ -371,12 +371,17 @@
                                  (file "~/org/templates/meeting.org")
                                  :prepend t))))
 
+(with-eval-after-load 'org
+  (map! :map org-mode-map
+        :localleader "al"
+        #'org-download-image))
+
 (use-package org-attach
   :after org
   :custom
   (org-attach-id-dir "~/org/.attach")
   (org-attach-auto-tag nil)
-  (org-attach-store-link-p 'file)
+  (org-attach-store-link-p 'attached)
   (org-attach-id-to-path-function-list '(org-attach-id-ts-folder-format
                                          org-attach-id-uuid-folder-format
                                          org-attach-id-fallback-folder-format))
