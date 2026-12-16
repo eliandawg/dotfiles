@@ -27,6 +27,15 @@
   (evil-define-key 'normal 'global (kbd "s") 'avy-goto-char-2)
   (evil-define-key 'normal 'global (kbd "f") 'avy-goto-char))
 #+end_src
+* ~caddyfile-mode~
+#+begin_src emacs-lisp :tangle yes
+(use-package caddyfile-mode
+  :mode (("Caddyfile\\'" . caddyfile-mode)
+         ("caddy\\.conf\\'" . caddyfile-mode)))
+
+(with-eval-after-load 'org
+  (add-to-list 'org-src-lang-modes '("caddy" . caddyfile)))
+#+end_src
 * ~completion-preview~
 #+begin_src emacs-lisp :tangle yes
 (use-package completion-preview

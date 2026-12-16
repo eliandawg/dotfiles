@@ -1,5 +1,12 @@
 ;;; -*- lexical-binding: t; -*-
 
+(use-package caddyfile-mode
+  :mode (("Caddyfile\\'" . caddyfile-mode)
+         ("caddy\\.conf\\'" . caddyfile-mode)))
+
+(with-eval-after-load 'org
+  (add-to-list 'org-src-lang-modes '("caddy" . caddyfile)))
+
 (use-package completion-preview
   :demand t
   :config
