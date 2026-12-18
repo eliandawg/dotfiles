@@ -271,7 +271,7 @@
 (use-package au-themes)
 (use-package foxglove-themes)
 
-(setq doom-theme 'au-yerba-night)
+(setq doom-theme 'au-whispergrove-day)
 
 (use-package org-agenda
   :after org

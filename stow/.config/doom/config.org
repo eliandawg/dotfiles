@@ -344,7 +344,7 @@
 (use-package au-themes)
 (use-package foxglove-themes)
 
-(setq doom-theme 'au-yerba-night)
+(setq doom-theme 'au-whispergrove-day)
 #+end_src
 ** ~org-agenda~
 #+begin_src emacs-lisp :tangle yes
