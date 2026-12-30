@@ -255,6 +255,26 @@
   (require 'markdown-ts-mode-x))
 #+end_src
 * misc
+** doom
+#+begin_src emacs-lisp :tangle yes
+(setopt +dashboard-pwd-policy "~/"
+        doom-scratch-initial-major-mode 'lisp-interaction-mode
+        initial-scratch-message ";;; scratch-buffer -*- lexical-binding: t; -*-\n"
+        doom-modeline-persp-name t
+        doom-modeline-height 35
+        doom-modeline-major-mode-icon t
+
+        ;; theme
+        doom-font-increment 1
+        doom-font (font-spec :family "IosevkaTerm Nerd Font Mono" :size 18 :weight 'regular))
+#+end_src
+*** themes
+#+begin_src emacs-lisp :tangle yes
+(use-package au-themes)
+(use-package foxglove-themes)
+
+(setq doom-theme 'au-whispergrove-day)
+#+end_src
 ** emacs
 #+begin_src emacs-lisp :tangle yes
 (setopt user-full-name "Elian Manzueta"
@@ -326,25 +346,25 @@
               "SPC" #'flash-treesitter
               "/" #'evil-avy-goto-char-timer)))
 #+end_src
-** doom
+** ~git-auto-commit-and-push~
 #+begin_src emacs-lisp :tangle yes
-(setopt +dashboard-pwd-policy "~/"
-        doom-scratch-initial-major-mode 'lisp-interaction-mode
-        initial-scratch-message ";;; scratch-buffer -*- lexical-binding: t; -*-\n"
-        doom-modeline-persp-name t
-        doom-modeline-height 35
-        doom-modeline-major-mode-icon t
-
-        ;; theme
-        doom-font-increment 1
-        doom-font (font-spec :family "IosevkaTerm Nerd Font Mono" :size 18 :weight 'regular))
+(use-package git-auto-commit-mode
+  :defer t
+  :custom
+  (gac-automatically-push-p t)
+  (gac-automatically-add-new-files-p t)
+  (gac-debounce-interval 60)
+  (gac-shell-and " ; and "))
 #+end_src
-*** themes
+** ~neomacs~
 #+begin_src emacs-lisp :tangle yes
-(use-package au-themes)
-(use-package foxglove-themes)
+(setopt neomacs-cursor-blink-enabled nil
+        neomacs-cursor-motion-style 'critically-damped-spring
 
-(setq doom-theme 'au-whispergrove-day)
+        neomacs-scroll-transition-enabled t
+        neomacs-child-frame-animations-enabled t)
+
+(customize-set-variable 'neomacs-effect-cursor-color-cycle '(:enabled nil))
 #+end_src
 ** ~org-agenda~
 #+begin_src emacs-lisp :tangle yes
@@ -552,16 +572,6 @@
   (org-modern-keyword "‣ ")
   (org-modern-table t)
   (org-modern-todo t))
-#+end_src
-** ~git-auto-commit-and-push~
-#+begin_src emacs-lisp :tangle yes
-(use-package git-auto-commit-mode
-  :defer t
-  :custom
-  (gac-automatically-push-p t)
-  (gac-automatically-add-new-files-p t)
-  (gac-debounce-interval 60)
-  (gac-shell-and " ; and "))
 #+end_src
 ** ~org-pandoc~
 #+begin_src emacs-lisp :tangle yes

@@ -192,6 +192,22 @@
   :config
   (require 'markdown-ts-mode-x))
 
+(setopt +dashboard-pwd-policy "~/"
+        doom-scratch-initial-major-mode 'lisp-interaction-mode
+        initial-scratch-message ";;; scratch-buffer -*- lexical-binding: t; -*-\n"
+        doom-modeline-persp-name t
+        doom-modeline-height 35
+        doom-modeline-major-mode-icon t
+
+        ;; theme
+        doom-font-increment 1
+        doom-font (font-spec :family "IosevkaTerm Nerd Font Mono" :size 18 :weight 'regular))
+
+(use-package au-themes)
+(use-package foxglove-themes)
+
+(setq doom-theme 'au-whispergrove-day)
+
 (setopt user-full-name "Elian Manzueta"
         user-mail-address "elianmanzueta@protonmail.com"
 
@@ -257,21 +273,21 @@
               "SPC" #'flash-treesitter
               "/" #'evil-avy-goto-char-timer)))
 
-(setopt +dashboard-pwd-policy "~/"
-        doom-scratch-initial-major-mode 'lisp-interaction-mode
-        initial-scratch-message ";;; scratch-buffer -*- lexical-binding: t; -*-\n"
-        doom-modeline-persp-name t
-        doom-modeline-height 35
-        doom-modeline-major-mode-icon t
+(use-package git-auto-commit-mode
+  :defer t
+  :custom
+  (gac-automatically-push-p t)
+  (gac-automatically-add-new-files-p t)
+  (gac-debounce-interval 60)
+  (gac-shell-and " ; and "))
 
-        ;; theme
-        doom-font-increment 1
-        doom-font (font-spec :family "IosevkaTerm Nerd Font Mono" :size 18 :weight 'regular))
+(setopt neomacs-cursor-blink-enabled nil
+        neomacs-cursor-motion-style 'critically-damped-spring
 
-(use-package au-themes)
-(use-package foxglove-themes)
+        neomacs-scroll-transition-enabled t
+        neomacs-child-frame-animations-enabled t)
 
-(setq doom-theme 'au-whispergrove-day)
+(customize-set-variable 'neomacs-effect-cursor-color-cycle '(:enabled nil))
 
 (use-package org-agenda
   :after org
@@ -463,14 +479,6 @@
   (org-modern-keyword "‣ ")
   (org-modern-table t)
   (org-modern-todo t))
-
-(use-package git-auto-commit-mode
-  :defer t
-  :custom
-  (gac-automatically-push-p t)
-  (gac-automatically-add-new-files-p t)
-  (gac-debounce-interval 60)
-  (gac-shell-and " ; and "))
 
 (setopt org-pandoc-options-for-docx
         '((reference-doc . "~/.pandoc/templates/word-reference.docx")))
